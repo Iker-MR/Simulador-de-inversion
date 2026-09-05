@@ -3,8 +3,10 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 
+from calculos import calcular_evolucion
 
-# Configuración de la página 
+
+# Configuración de la página
 
 st.set_page_config(page_title="Simulador de Inversión", layout="wide", page_icon= "📈" )
 
@@ -28,17 +30,13 @@ rendimiento = st.sidebar.slider(
 )
 
 años = st.sidebar.slider(
-    "Años de inversión: ", min_value=1, max_value=50, value=10 
+    "Años de inversión: ", min_value=1, max_value=50, value=10
 )
 
-# --------- CÁLCULOS ---------- 
+# --------- CÁLCULOS ----------
 
 años_lista = list(range(años + 1))
-valores = []
-capital = inversion_inicial
-for año in años_lista:
-    valores.append(capital)
-    capital = capital * ( 1 +  rendimiento / 100 )
+valores = calcular_evolucion(inversion_inicial, rendimiento, años)
 
 df = pd.DataFrame({
     "Año": años_lista,
@@ -71,7 +69,7 @@ col_3, col_4, col_5  = st.columns(3)
 with col_3:
     st.metric("Inversión inicial (€)", f'{inversion_inicial:,.0f}€')
 
-    
+
 with col_4:
     st.metric("Valor final (€)", f"{valores[-1]:,.0f}€")
 
